@@ -71,7 +71,7 @@ use PHPMailer\PHPMailer\Exception;
                 $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
                 $mail->Port = 587;
 
-                //E-mail enviado para o colaborador
+                //E-mail enviado para o cliente
                 $mail->setFrom('zyzf4yko0802@gmail.com', 'Atendimento');
                 $mail->addAddress($dados['email'], $dados['nome']);
 
@@ -80,7 +80,21 @@ use PHPMailer\PHPMailer\Exception;
                 $mail->Body = "Prezado(a) " . $dados['nome'] . "<br><br>Recebi o seu e-mail.<br>Será lido o mais rápido possível.<br>Em breve será respondido.<br><br>Assunto: " . $dados['assunto'] . "<br>Conteúdo: " . $dados['conteudo'];
                 $mail->AltBody = "Prezado(a) " . $dados['nome'] . "\n\nRecebi o seu e-mail.\nSerá lido o mais rápido possível.\nEm breve será respondido.\n\nAssunto: " . $dados['assunto'] . "\nConteúdo: " . $dados['conteudo'];
 
+                $mail->send(); //Enviar email
+
+                $mail->clearAddresses(); //limpar os destinatario
+
+                //E-mail enviado para o colaborador
+                $mail->setFrom('zyzf4yko0802@gmail.com', 'Atendimento');
+                $mail->addAddress('kelly@celke.com.br', 'Kelly');
+
+                $mail->isHTML(true);
+                $mail->Subject = $dados['assunto'];
+                $mail->Body = "Nome: " . $dados['nome'] . "<br>Email: " . $dados['email'] . "<br>Assunto: " . $dados['assunto'] . "<br>Conteúdo: " . $dados['conteudo'];
+                $mail->AltBody = "Nome: " . $dados['nome'] . "\nEmail: " . $dados['email'] . "\nAssunto: " . $dados['assunto'] . "\nConteúdo: " . $dados['conteudo'];
+
                 $mail->send();
+
                 echo "Mensagem enviada com sucesso!<br>";
                 unset($dados);
             } catch (Exception $e) {
@@ -126,11 +140,7 @@ use PHPMailer\PHPMailer\Exception;
                 <div class="mb-3">
                     <label for="conteudo" class="form-label">Conteúdo (Mensagem)</label>
                     <textarea class="form-control" id="conteudo" name="conteudo" rows="5" placeholder="Escreva sua mensagem aqui..." required>
-                        <?php
-                        if (isset($dados['conteudo'])) {
-                            echo $dados['conteudo'];
-                        }
-                        ?>
+                
                     </textarea>
                 </div>
 
